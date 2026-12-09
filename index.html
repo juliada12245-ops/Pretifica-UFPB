@@ -1,0 +1,787 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Pretifica UFPB</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:search" content="Portal editorial independente que reúne trajetórias de pessoas negras ligadas à Universidade Federal da Paraíba. A pessoa lê o destaque da edição, acompanha uma linha do tempo das conquistas coletivas, filtra perfis por área e vínculo, pesquisa nomes e abre cada história. Visual de revista cultural independente em vermelho, preto e branco, com letreiro animado, colagens e manifesto. Também chamado de acervo digital, newsletter, memória negra UFPB.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: revista independente. Cabeçalho sólido, letreiro, capa assimétrica com colagem,
+   destaque em formato de capa de newsletter, grade de perfis com filtros, manifesto vermelho. */
+:root{
+  --ink:#151515; --graphite:#292929; --red:#C82026; --red-hot:#F04438; --paper:#F5F1E8; --white:#FFFFFF;
+  --bg:#F5F1E8; --fg:#151515; --surface:#FFFFFF; --surface-2:#EAE4D6; --line:#151515;
+  --accent:#C82026; --accent-hot:#F04438; --on-accent:#FFFFFF; --muted:#4a463e; --noise:.07;
+  --display:'Anton','Archivo Black',Impact,'Arial Narrow',sans-serif;
+  --ui:'Space Grotesk','Helvetica Neue',Arial,sans-serif;
+  --text:'DM Sans','Helvetica Neue',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151515; --fg:#F5F1E8; --surface:#292929; --surface-2:#1f1f1f; --line:#F5F1E8;
+    --accent:#F04438; --accent-hot:#F04438; --on-accent:#151515; --muted:#bdb7a8; --noise:.05; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151515; --fg:#F5F1E8; --surface:#292929; --surface-2:#1f1f1f; --line:#F5F1E8;
+  --accent:#F04438; --accent-hot:#F04438; --on-accent:#151515; --muted:#bdb7a8; --noise:.05; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--text);font-size:1.0625rem;line-height:1.6;margin:0;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:var(--noise);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent-hot);outline-offset:3px}
+.wrap{max-width:1240px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--on-accent);padding:.6rem 1rem;z-index:99;font-family:var(--ui);font-weight:700}
+.skip:focus{left:16px;top:calc(env(safe-area-inset-top,0px) + 8px)}
+.kicker{font-family:var(--ui);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 .6rem}
+h1,h2,h3{text-wrap:balance;margin:0}
+h2.title{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2.4rem,7vw,5rem);line-height:.98;letter-spacing:.005em}
+.btn{font:700 .82rem var(--ui);text-transform:uppercase;letter-spacing:.07em;padding:.85rem 1.15rem;border:3px solid var(--line);background:var(--accent);color:var(--on-accent);cursor:pointer;text-decoration:none;display:inline-block;box-shadow:4px 4px 0 var(--line);border-radius:0;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.ghost{background:transparent;color:var(--fg)}
+.btn.small{padding:.55rem .8rem;font-size:.72rem;box-shadow:3px 3px 0 var(--line)}
+@media (prefers-reduced-motion:reduce){.btn,.card,.card *{transition:none!important}}
+
+/* Cabeçalho */
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);border-bottom:3px solid var(--line)}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;padding-block:12px}
+.logo{font-family:var(--display);text-transform:uppercase;font-size:1.75rem;line-height:1;text-decoration:none;letter-spacing:.01em;display:inline-flex;align-items:center;gap:6px}
+.logo span{background:var(--accent);color:var(--on-accent);padding:.12em .3em .06em;transform:rotate(-2deg);display:inline-block}
+#menu{display:flex;flex:1;align-items:center;gap:20px;min-width:0}
+#menu nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+#menu nav a{font:700 .78rem var(--ui);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:.3rem 0;border-bottom:3px solid transparent}
+#menu nav a:hover{border-bottom-color:var(--accent)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:14px;min-width:0}
+.search{position:relative}
+.search input{font:500 .9rem var(--ui);width:190px;max-width:100%;padding:.6rem .7rem;border:3px solid var(--line);background:var(--surface);color:var(--fg);border-radius:0}
+.search input::placeholder{color:var(--muted)}
+.social{display:flex;gap:6px}
+.social a{width:36px;height:36px;border:2px solid var(--line);display:grid;place-items:center;text-decoration:none;font:700 .78rem var(--ui)}
+.social a:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.burger{display:none;margin-left:auto;width:46px;height:42px;border:3px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;border-radius:0;padding:0}
+.burger span{display:block;width:22px;height:3px;background:currentColor;margin:4px auto}
+@media (max-width:1020px){
+  .burger{display:block}
+  #menu{display:none;flex:0 0 100%;flex-direction:column;align-items:stretch;gap:16px;padding-bottom:14px}
+  #menu.open{display:flex}
+  #menu nav ul{flex-direction:column;gap:6px}
+  #menu nav a{display:block;font-size:1rem;padding:.5rem 0}
+  .tools{margin-left:0;flex-wrap:wrap}
+  .search{flex:1 1 200px}.search input{width:100%}
+}
+
+/* Letreiro */
+.ticker{background:var(--ink);color:var(--paper);border-bottom:3px solid var(--line);display:flex;align-items:stretch;overflow:hidden}
+.ticker-view{flex:1;overflow:hidden;min-width:0}
+.ticker-track{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker.paused .ticker-track,.ticker-view:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{font-family:var(--display);text-transform:uppercase;font-size:1.5rem;letter-spacing:.04em;padding:.5rem 1.2rem;white-space:nowrap}
+.ticker-track b{color:var(--red-hot);font-weight:400;padding:0 .2rem}
+.ticker button{font:700 .7rem var(--ui);text-transform:uppercase;letter-spacing:.1em;background:var(--red);color:#fff;border:0;border-left:3px solid var(--paper);padding:0 .9rem;cursor:pointer;border-radius:0;min-width:92px}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* Capa */
+.hero{padding-block:clamp(28px,5vw,64px) clamp(36px,6vw,80px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(3.4rem,11.5vw,9.6rem);line-height:.9;letter-spacing:.005em}
+.hero h1 em{font-style:normal;background:var(--accent);color:var(--on-accent);padding:0 .1em;display:inline-block;transform:rotate(-2deg)}
+.hero .sub{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:34em;margin:1.6rem 0 1.8rem;line-height:1.5}
+.hero .cta{display:flex;flex-wrap:wrap;gap:16px}
+.hero .tag{font-family:var(--ui);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;margin:0 0 1.2rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.hero .tag i{font-style:normal;background:var(--fg);color:var(--bg);padding:.2rem .5rem}
+.collage{position:relative;width:100%;max-width:520px;aspect-ratio:4/5;margin-inline:auto}
+.collage .fr{position:absolute;border:3px solid var(--line);background:var(--surface);overflow:hidden;box-shadow:6px 6px 0 var(--line)}
+.collage .fr img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15)}
+.fr.a{left:0;top:4%;width:58%;height:56%;transform:rotate(-3deg)}
+.fr.b{right:0;top:0;width:44%;height:38%;transform:rotate(4deg);z-index:2}
+.fr.c{right:6%;bottom:0;width:54%;height:50%;transform:rotate(-1.5deg);z-index:3}
+.collage .dot{position:absolute;left:36%;top:48%;width:34%;aspect-ratio:1;background:var(--accent);border-radius:50%;z-index:1;mix-blend-mode:multiply}
+.collage .tape{position:absolute;left:12%;top:-1%;width:30%;height:7%;background:rgba(245,241,232,.85);border:1px solid var(--line);transform:rotate(-8deg);z-index:5}
+.collage .stamp{position:absolute;left:-2%;bottom:6%;z-index:6;background:var(--ink);color:var(--paper);font:700 .72rem var(--ui);letter-spacing:.14em;text-transform:uppercase;padding:.55rem .7rem;transform:rotate(-6deg);border:2px solid var(--paper)}
+.collage figcaption{position:absolute;right:0;bottom:-2.2rem;font:500 .74rem var(--ui);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+@media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.collage{max-width:420px;margin-bottom:2rem}}
+
+/* Destaque */
+.edition{background:var(--surface-2);border-block:3px solid var(--line);padding-block:clamp(36px,6vw,80px)}
+.edition-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.cover{position:relative;border:3px solid var(--line);box-shadow:10px 10px 0 var(--accent);background:var(--ink);aspect-ratio:4/5;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.cover .no{position:absolute;left:0;top:0;background:var(--accent);color:var(--on-accent);font:400 clamp(2rem,6vw,3.4rem)/1 var(--display);padding:.3rem .7rem;text-transform:uppercase}
+.meta-line{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font:700 .78rem var(--ui);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
+.meta-line .cat{background:var(--accent);color:var(--on-accent);padding:.2rem .55rem}
+.edition h3.name{font:700 clamp(1.1rem,2vw,1.4rem) var(--ui);margin:0 0 .5rem}
+.edition h2.head{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2.2rem,5.6vw,4.4rem);line-height:1;margin-bottom:1.2rem}
+.edition p.sum{max-width:36em;margin:0 0 1.6rem;font-size:1.12rem}
+@media (max-width:860px){.edition-grid{grid-template-columns:minmax(0,1fr)}.cover{max-width:440px}}
+
+/* Quem faz história */
+.people{padding-block:clamp(40px,7vw,96px)}
+.people .intro{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:end;margin-bottom:28px}
+.people .intro p{max-width:34em;margin:0;color:var(--muted)}
+.filters{border:3px solid var(--line);background:var(--surface);padding:18px;display:grid;gap:16px;margin-bottom:12px}
+.fgroup{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 16px;align-items:start}
+.fgroup>span{font:700 .72rem var(--ui);letter-spacing:.14em;text-transform:uppercase;padding-top:.55rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 .8rem var(--ui);padding:.45rem .7rem;border:2px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;border-radius:0}
+.chip small{font-weight:500;opacity:.7;margin-left:.3em}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chips.v .chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+@media (max-width:700px){.fgroup{grid-template-columns:minmax(0,1fr)}.fgroup>span{padding-top:0}}
+.status{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font:500 .88rem var(--ui);margin:0 0 20px;color:var(--muted)}
+.notice{border:2px dashed var(--line);padding:.7rem 1rem;font-size:.95rem;margin-bottom:22px;background:var(--surface)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px}
+.card{background:var(--surface);border:3px solid var(--line);display:flex;flex-direction:column;min-width:0;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-within{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--accent)}
+.ph{position:relative;aspect-ratio:4/5;overflow:hidden;border-bottom:3px solid var(--line);background:var(--ink)}
+.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12);transition:transform .35s}
+.ph::after{content:"";position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:0;transition:opacity .25s}
+.card:hover .ph::after,.card:focus-within .ph::after{opacity:.78}
+.card:hover .ph img,.card:focus-within .ph img{transform:scale(1.04)}
+.badge{position:absolute;left:0;top:12px;z-index:2;background:var(--red);color:#fff;font:700 .7rem var(--ui);letter-spacing:.1em;text-transform:uppercase;padding:.3rem .6rem}
+.ex{position:absolute;right:8px;bottom:8px;z-index:2;background:var(--paper);color:var(--ink);font:700 .62rem var(--ui);letter-spacing:.12em;text-transform:uppercase;padding:.2rem .4rem;border:1px solid var(--ink)}
+.cb{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{font:700 1.2rem/1.2 var(--ui)}
+.cb .area{font:700 .82rem var(--ui);color:var(--accent)}
+.cb .vinc{font:500 .78rem var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cb p{margin:.4rem 0 .8rem;font-size:.97rem;flex:1}
+.empty{grid-column:1/-1;border:3px dashed var(--line);padding:36px;text-align:center;font-size:1.1rem}
+.empty .btn{margin-top:14px}
+
+/* Sobre */
+.about{padding-block:clamp(40px,7vw,96px);border-top:3px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.about p{max-width:36em}
+.about .lead{font:700 clamp(1.3rem,2.4vw,1.8rem)/1.25 var(--ui);margin:1.2rem 0}
+.cloud{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.cloud span{font-family:var(--display);text-transform:uppercase;line-height:1}
+.cloud .s1{font-size:clamp(2.4rem,6vw,4.4rem)}
+.cloud .s2{font-size:clamp(1.6rem,3.6vw,2.6rem);color:var(--accent)}
+.cloud .s3{font-size:clamp(1.2rem,2.4vw,1.7rem);-webkit-text-stroke:1.5px var(--fg);color:transparent}
+@media (max-width:860px){.about-grid{grid-template-columns:minmax(0,1fr)}}
+
+.story .tx .shead{font:700 1.1rem/1.3 var(--ui);margin:0 0 .5rem}
+.story .tx .vl{font:500 .8rem var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem}
+.story .tx .legado{border-left:8px solid var(--accent);padding:.4rem 0 .4rem 1rem;font:700 1.05rem/1.4 var(--ui)}
+.story .tx .legado b{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:.2rem}
+.story .tx .fonte{font-size:.85rem;color:var(--muted)}
+
+/* Linha do tempo */
+.timeline{padding-block:clamp(40px,7vw,96px);border-top:3px solid var(--line);background:var(--surface-2)}
+.tl-intro{max-width:36em;margin:1rem 0 0;color:var(--muted)}
+.tl{list-style:none;margin:32px 0 0;padding:0;border-left:6px solid var(--accent)}
+.tl li{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr);gap:6px 24px;padding:18px 0 18px 20px;border-bottom:2px solid var(--line)}
+.tl li:last-child{border-bottom:0}
+.tl .yr{font:400 clamp(2rem,5vw,3.4rem)/1 var(--display);color:var(--accent)}
+.tl h3{font:700 1.2rem/1.25 var(--ui);margin-bottom:.3rem}
+.tl p{margin:0 0 .4rem;max-width:44em}
+.tl small{font:500 .78rem var(--ui);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+@media (max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}}
+
+/* Manifesto */
+.manifesto{background:var(--red);color:#fff;border-block:3px solid #151515;position:relative;overflow:hidden}
+.tape-band{background:#151515;color:#F5F1E8;font:400 1.15rem var(--display);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;overflow:hidden;padding:.4rem 0}
+.tape-band div{padding-left:max(16px,env(safe-area-inset-left,0px))}
+.manifesto .in{padding-block:clamp(44px,8vw,110px)}
+.manifesto .kicker{color:#151515}
+.manifesto h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(3rem,10.5vw,8.6rem);line-height:.92;margin-bottom:clamp(24px,4vw,48px)}
+.manifesto h2 u{text-decoration:none;background:#151515;color:#F5F1E8;padding:0 .12em;display:inline-block;transform:rotate(1.5deg)}
+.mlines{display:grid;gap:18px;max-width:880px}
+.mlines p{margin:0;font:700 clamp(1.2rem,2.6vw,1.9rem)/1.28 var(--ui);padding-left:1.1rem;border-left:8px solid #151515}
+.mlines p.big{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,5vw,3.6rem);line-height:1;border-left-color:#F5F1E8}
+.manifesto .star{position:absolute;right:-4vw;top:10%;font-size:clamp(14rem,34vw,30rem);line-height:1;color:#151515;opacity:.16;pointer-events:none;user-select:none}
+
+/* Newsletter + rodapé */
+.news{background:var(--ink);color:var(--paper);padding-block:clamp(36px,6vw,72px)}
+.news-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.news h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,5vw,3.6rem);line-height:1}
+.news p{margin:.6rem 0 0;color:#cfc9ba}
+.nform{display:flex;flex-wrap:wrap;gap:12px}
+.nform input{flex:1 1 220px;min-width:0;font:500 1rem var(--ui);padding:.85rem 1rem;border:3px solid var(--paper);background:#292929;color:#F5F1E8;border-radius:0}
+.nform .btn{border-color:var(--paper);box-shadow:4px 4px 0 var(--paper);background:var(--red-hot);color:#151515}
+.msg{font:500 .92rem var(--ui);min-height:1.4em;margin-top:10px}
+@media (max-width:760px){.news-grid{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:34px;border-top:3px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-start}
+.foot p{max-width:42em;margin:.6rem 0 0;font-size:.92rem;color:var(--muted)}
+.foot .fl{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Janelas */
+dialog{border:3px solid var(--line);background:var(--bg);color:var(--fg);padding:0;width:min(880px,calc(100% - 24px));max-height:92vh;overflow:auto;border-radius:0;box-shadow:10px 10px 0 var(--accent)}
+dialog::backdrop{background:rgba(21,21,21,.78)}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:3px solid var(--line);background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:3}
+.dhead b{font:400 1.2rem var(--display);text-transform:uppercase;letter-spacing:.05em}
+.dhead button{font:700 .75rem var(--ui);text-transform:uppercase;letter-spacing:.1em;background:var(--red);color:#fff;border:2px solid var(--paper);padding:.45rem .7rem;cursor:pointer;border-radius:0}
+.story{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.story .ph{aspect-ratio:4/5;border-bottom:0;border-right:3px solid var(--line)}
+.story .ph::after{display:none}
+.story .tx{padding:24px}
+.story h2{font:400 clamp(2rem,4.5vw,3rem)/1 var(--display);text-transform:uppercase;margin:.2rem 0 .8rem}
+.story .tx p{margin:0 0 1rem}
+@media (max-width:700px){.story{grid-template-columns:minmax(0,1fr)}.story .ph{border-right:0;border-bottom:3px solid var(--line);max-height:420px}}
+.adm{padding:18px;display:grid;gap:14px}
+.adm details{border:3px solid var(--line);background:var(--surface)}
+.adm summary{font:700 .85rem var(--ui);text-transform:uppercase;letter-spacing:.1em;padding:.8rem 1rem;cursor:pointer}
+.adm .pad{padding:4px 16px 16px;display:grid;gap:10px}
+.adm label{font:700 .76rem var(--ui);letter-spacing:.08em;text-transform:uppercase;display:grid;gap:4px}
+.adm input,.adm select,.adm textarea{font:400 .95rem var(--text);padding:.6rem;border:2px solid var(--line);background:var(--bg);color:var(--fg);width:100%;border-radius:0}
+.adm textarea{min-height:90px;resize:vertical}
+.adm .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.adm ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.adm li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:.3rem 0;font-size:.92rem}
+.hint{font-size:.88rem;color:var(--muted);margin:0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);border:2px solid var(--paper);font:700 .85rem var(--ui);padding:.7rem 1rem;z-index:80;max-width:calc(100% - 32px)}
+</style>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#topo" aria-label="Pretifica UFPB, início">Pretifica<span>UFPB</span></a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <div id="menu">
+        <nav aria-label="Principal">
+          <ul>
+            <li><a href="#topo">Início</a></li>
+            <li><a href="#edicao">Edição</a></li>
+            <li><a href="#quem-faz-historia">Quem faz história</a></li>
+            <li><a href="#linha-do-tempo">Linha do tempo</a></li>
+            <li><a href="#manifesto">Manifesto</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+          </ul>
+        </nav>
+        <div class="tools">
+          <form class="search" role="search" id="searchForm">
+            <label class="sr" for="q" style="position:absolute;left:-999px">Pesquisar trajetórias</label>
+            <input id="q" type="search" placeholder="Pesquisar nomes e áreas" autocomplete="off">
+          </form>
+          <div class="social" id="social" aria-label="Redes sociais"></div>
+          <button class="btn small" id="openNews" type="button">Newsletter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" id="ticker" role="region" aria-label="Letreiro editorial">
+  <div class="ticker-view" aria-hidden="true"><div class="ticker-track" id="track"></div></div>
+  <button id="tickBtn" type="button" aria-pressed="false">Pausar</button>
+</div>
+
+<main id="conteudo">
+  <section class="hero" id="topo">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="tag"><i>Memória é resistência</i> Iniciativa acadêmica independente</p>
+        <h1>Nossa história não começa <em>hoje.</em></h1>
+        <p class="sub">Conheça as pessoas negras que passaram pela Universidade Federal da Paraíba e transformaram a sociedade por meio da educação, da ciência, da cultura, da política e da resistência.</p>
+        <div class="cta">
+          <a class="btn" href="#quem-faz-historia">Conheça essas trajetórias</a>
+          <a class="btn ghost" href="#sobre">Sobre o projeto</a>
+        </div>
+      </div>
+      <figure class="collage" style="margin:0 auto" aria-label="Colagem com retratos de personalidades do acervo">
+        <span class="tape" aria-hidden="true"></span>
+        <div class="dot" aria-hidden="true"></div>
+        <div class="fr a"><img id="c1" alt="" width="400" height="500"></div>
+        <div class="fr b"><img id="c2" alt="" width="400" height="500"></div>
+        <div class="fr c"><img id="c3" alt="" width="400" height="500"></div>
+        <span class="stamp" aria-hidden="true">Arquivo vivo ★ UFPB</span>
+        <figcaption>Memória coletiva, pertencimento</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="edition" id="edicao" aria-labelledby="edTitle">
+    <div class="wrap edition-grid">
+      <div class="cover" id="edCover"></div>
+      <div id="edText"></div>
+    </div>
+  </section>
+
+  <section class="people" id="quem-faz-historia" aria-labelledby="pplTitle">
+    <div class="wrap">
+      <div class="intro">
+        <div>
+          <p class="kicker">Edição 01 — Pessoas que transformam</p>
+          <h2 class="title" id="pplTitle">Quem faz história</h2>
+        </div>
+        <p>Estudantes, ex-estudantes, docentes, pesquisadores, artistas, ativistas e servidores. Filtre por área e por vínculo com a universidade ou pesquise pelo nome.</p>
+      </div>
+      <div class="filters">
+        <div class="fgroup"><span id="lblCat">Área de atuação</span><div class="chips" id="fCat" role="group" aria-labelledby="lblCat"></div></div>
+        <div class="fgroup"><span id="lblVin">Vínculo com a UFPB</span><div class="chips v" id="fVin" role="group" aria-labelledby="lblVin"></div></div>
+      </div>
+      <div class="status"><span id="count" aria-live="polite"></span><button class="chip" id="clear" type="button">Limpar filtros</button></div>
+      <p class="notice" id="notice">Os perfis abaixo são exemplos para mostrar o formato do acervo. Troque por trajetórias apuradas pela equipe no painel do administrador, no rodapé.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="timeline" id="linha-do-tempo" aria-labelledby="tlTitle">
+    <div class="wrap">
+      <p class="kicker">Acervo histórico</p>
+      <h2 class="title" id="tlTitle">Memória negra na UFPB</h2>
+      <p class="tl-intro">Além das personalidades, as conquistas coletivas da população negra dentro da universidade também fazem parte desta história.</p>
+      <ol class="tl">
+        <li><span class="yr">1945</span><div><h3>Nyedja Nascimento ingressa no ensino superior</h3><p>Um marco do pioneirismo feminino negro na educação paraibana.</p><small>Fonte: Repositório UFPB</small></div></li>
+        <li><span class="yr">1999</span><div><h3>Mobilização pelas ações afirmativas</h3><p>Estudantes, pesquisadores, professores e movimentos sociais começam a articular a implementação de políticas de cotas na UFPB.</p><small>Fonte: Repositório UFPB</small></div></li>
+        <li><span class="yr">2001</span><div><h3>Fundação da Bamidelê</h3><p>A organização fortalece a atuação coletiva das mulheres negras na Paraíba, com participação de pesquisadoras vinculadas à universidade.</p><small>Fonte: Revista Espacialidades</small></div></li>
+        <li><span class="yr">2007</span><div><h3>Primeira proposta formal de cotas na UFPB</h3><p>A mobilização dos movimentos sociais resulta na elaboração de uma proposta de reserva de vagas.</p><small>Fonte: Repositório UFPB</small></div></li>
+        <li><span class="yr">2010</span><div><h3>A aprovação das cotas</h3><p>Em 30 de março, o CONSEPE aprova a reserva de vagas com critérios sociais e raciais.</p><small>Fonte: Repositório UFPB</small></div></li>
+        <li><span class="yr">2011</span><div><h3>Criação do NEABI e início das cotas</h3><p>A universidade passa a receber estudantes pelo novo sistema de reserva de vagas e aprova a criação do Núcleo de Estudos e Pesquisas Afro-brasileiros e Indígenas.</p><small>Fonte: Repositório UFPB</small></div></li>
+        <li><span class="yr">2012</span><div><h3>Lei de Cotas no Brasil</h3><p>A Lei nº 12.711/2012 estabelece a reserva de vagas nas instituições federais de ensino.</p><small>Fonte: Cotas Raciais</small></div></li>
+        <li><span class="yr">2026</span><div><h3>O protagonismo negro continua</h3><p>O reconhecimento de Fê Tavares com o Troféu Afroinclusão evidencia a continuidade da mobilização estudantil negra.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="manifesto" id="manifesto" aria-labelledby="mTitle">
+    <div class="tape-band" aria-hidden="true"><div>Memória é resistência ★ Memória é resistência ★ Memória é resistência ★ Memória é resistência ★ Memória é resistência ★ Memória é resistência ★ Memória é resistência</div></div>
+    <span class="star" aria-hidden="true">★</span>
+    <div class="wrap in">
+      <p class="kicker">Manifesto Pretifica</p>
+      <h2 id="mTitle">Lembrar também é <u>lutar.</u></h2>
+      <div class="mlines">
+        <p>Somos feitos de quem veio antes.</p>
+        <p>A universidade tem corredores, salas e arquivos. Tem também histórias que não couberam nas placas.</p>
+        <p class="big">Pretifica é o lugar onde elas cabem.</p>
+        <p>Contamos trajetórias negras com nome, rosto e sobrenome, porque apagamento também é decisão.</p>
+        <p class="big">E lembrar é a nossa resposta.</p>
+      </div>
+    </div>
+    <div class="tape-band" aria-hidden="true"><div>O protagonismo negro também escreve a história da universidade ★ O protagonismo negro também escreve a história da universidade ★ O protagonismo negro também escreve a história da universidade</div></div>
+  </section>
+
+  <section class="about" id="sobre" aria-labelledby="abTitle">
+    <div class="wrap about-grid">
+      <div>
+        <p class="kicker">Sobre o projeto</p>
+        <h2 class="title" id="abTitle">Um legado que passa da sala de aula</h2>
+        <p class="lead">O protagonismo negro também escreve a história da universidade.</p>
+        <p>O Pretifica UFPB nasceu na disciplina Seminários Étnico-Raciais, da Universidade Federal da Paraíba. A proposta era deixar algo que durasse mais que o semestre: um acervo digital que valoriza, reconhece e preserva a memória de pessoas negras que passaram pela UFPB e contribuíram com a sociedade.</p>
+        <p>O portal combate o apagamento histórico, fortalece a representatividade e continuará sendo atualizado depois do fim da disciplina. É uma iniciativa acadêmica independente e não é um portal oficial da UFPB.</p>
+      </div>
+      <div class="cloud" aria-label="Conceitos centrais do projeto">
+        <span class="s1">Memória</span><span class="s2">Identidade</span><span class="s3">Ancestralidade</span>
+        <span class="s2">Resistência</span><span class="s1">Pertencimento</span><span class="s3">Representatividade</span>
+        <span class="s2">Educação</span><span class="s3">Protagonismo negro</span><span class="s2">Transformação social</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="news" aria-labelledby="nwTitle">
+    <div class="wrap news-grid">
+      <div>
+        <h2 id="nwTitle">Uma história por edição, na sua caixa de entrada.</h2>
+        <p>Receba as novas trajetórias do acervo assim que forem publicadas.</p>
+      </div>
+      <div>
+        <form class="nform" id="newsForm">
+          <label for="nEmail" style="position:absolute;left:-999px">Seu e-mail</label>
+          <input id="nEmail" type="email" required placeholder="seu@email.com" autocomplete="email">
+          <button class="btn" type="submit">Quero receber</button>
+        </form>
+        <p class="msg" id="nMsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="#topo">Pretifica<span>UFPB</span></a>
+      <p>Memória é resistência. Iniciativa acadêmica independente, criada na disciplina Seminários Étnico-Raciais da UFPB. Este não é um portal oficial da Universidade Federal da Paraíba.</p>
+    </div>
+    <div class="fl">
+      <button class="btn small ghost" id="themeBtn" type="button">Alternar tema</button>
+      <button class="btn small ghost" id="openAdmin" type="button">Painel do administrador</button>
+    </div>
+  </div>
+</footer>
+
+<dialog id="storyDlg" aria-labelledby="stName">
+  <div class="dhead"><b>Trajetória</b><button type="button" data-close>Fechar</button></div>
+  <div class="story" id="storyBody"></div>
+</dialog>
+
+<dialog id="newsDlg" aria-labelledby="nd">
+  <div class="dhead"><b id="nd">Newsletter Pretifica</b><button type="button" data-close>Fechar</button></div>
+  <div class="adm">
+    <p class="hint" style="font-size:1rem;color:inherit">Informe seu e-mail para receber as novas trajetórias.</p>
+    <form id="newsForm2" class="nform">
+      <label for="nEmail2" style="position:absolute;left:-999px">Seu e-mail</label>
+      <input id="nEmail2" type="email" required placeholder="seu@email.com" style="border-color:var(--line);background:var(--surface);color:var(--fg)">
+      <button class="btn" type="submit">Inscrever</button>
+    </form>
+    <p class="msg" id="nMsg2" role="status"></p>
+  </div>
+</dialog>
+
+<dialog id="admDlg" aria-labelledby="ad">
+  <div class="dhead"><b id="ad">Painel do administrador</b><button type="button" data-close>Fechar</button></div>
+  <div class="adm">
+    <p class="hint">As alterações ficam salvas neste navegador. Para publicar o site com acesso protegido por senha e dados compartilhados entre a equipe, é preciso ligar um serviço de hospedagem com cadastro. Use o backup abaixo para levar o acervo de um lugar a outro.</p>
+
+    <details open>
+      <summary>Destaque da edição</summary>
+      <form class="pad" id="fFeat">
+        <div class="row">
+          <label>Número da edição<input id="ftNo" required></label>
+          <label>Data de publicação<input id="ftDate" required></label>
+        </div>
+        <label>Personalidade em destaque<select id="ftWho"></select></label>
+        <label>Manchete<input id="ftHead" required></label>
+        <label>Resumo da trajetória<textarea id="ftSum" required></textarea></label>
+        <button class="btn small" type="submit">Salvar destaque</button>
+      </form>
+    </details>
+
+    <details>
+      <summary>Adicionar personalidade</summary>
+      <form class="pad" id="fNew">
+        <label>Nome completo<input id="npName" required></label>
+        <div class="row">
+          <label>Área de atuação<input id="npArea" required placeholder="Ex.: Jornalista e pesquisadora"></label>
+          <label>Categoria<select id="npCat"></select></label>
+          <label>Vínculo com a UFPB<select id="npVin"></select></label>
+        </div>
+        <label>Breve descrição<textarea id="npDesc" required></textarea></label>
+        <label>História completa (separe parágrafos com linha em branco)<textarea id="npStory"></textarea></label>
+        <label>Seu legado<input id="npLegado"></label>
+        <label>Fontes e referências<input id="npFonte"></label>
+        <label>Crédito da foto<input id="npCredito"></label>
+        <label>Fotografia<input id="npPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <button class="btn small" type="submit">Adicionar ao acervo</button>
+      </form>
+    </details>
+
+    <details>
+      <summary>Redes sociais</summary>
+      <form class="pad" id="fSoc">
+        <label>Instagram<input id="sInsta" type="url" placeholder="https://instagram.com/..."></label>
+        <label>YouTube<input id="sYt" type="url" placeholder="https://youtube.com/..."></label>
+        <label>LinkedIn<input id="sIn" type="url" placeholder="https://linkedin.com/..."></label>
+        <label>X<input id="sX" type="url" placeholder="https://x.com/..."></label>
+        <button class="btn small" type="submit">Salvar redes</button>
+      </form>
+    </details>
+
+    <details>
+      <summary>Perfis publicados</summary>
+      <div class="pad"><ul id="admList"></ul></div>
+    </details>
+
+    <details>
+      <summary>Backup do acervo</summary>
+      <div class="pad">
+        <textarea id="bk" aria-label="Dados do acervo em JSON" style="min-height:120px"></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn small" id="bkCopy" type="button">Copiar backup</button>
+          <button class="btn small ghost" id="bkLoad" type="button">Importar do campo</button>
+          <button class="btn small ghost" id="bkReset" type="button">Restaurar exemplos</button>
+        </div>
+        <p class="hint" id="subsInfo"></p>
+      </div>
+    </details>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+var CATS=["Educação","Ciência e pesquisa","Comunicação","Cultura e arte","Política","Direito","Saúde","Movimentos sociais","Tecnologia","Esporte","Outras áreas"];
+var VINS=["Estudante","Ex-estudante","Docente","Pesquisador(a)","Servidor(a)","Outro vínculo"];
+var WORDS=["Memória","Resistência","Identidade","Ancestralidade","Protagonismo negro"];
+var LS="pretifica-ufpb-v3", SUBS="pretifica-ufpb-subs";
+var ABY="Abayomi, seção “Nossas ativistas”.";
+function seedData(){
+  var P=[
+   {id:"solange",name:"Solange Pereira da Rocha",tags:"História • Educação",head:"A historiadora que resgata memórias negras na Paraíba.",area:"Historiadora, pesquisadora e professora",cat:"Educação",vin:"Docente",vinLabel:"Ex-aluna e professora da UFPB",
+    desc:"Historiadora e professora da UFPB, investiga as experiências da população negra, especialmente das mulheres negras na sociedade brasileira.",
+    story:"Solange Pereira da Rocha é historiadora, pesquisadora e professora da Universidade Federal da Paraíba, onde também realizou sua graduação em História. Sua trajetória acadêmica é marcada pela investigação das experiências da população negra, especialmente das mulheres negras na sociedade brasileira.\n\nSua pesquisa contribui para recuperar histórias que foram marginalizadas pela historiografia tradicional. É uma das fundadoras da Bamidelê — Organização de Mulheres Negras na Paraíba — e participou da criação do Núcleo de Estudos e Pesquisas Afro-brasileiros e Indígenas da UFPB.\n\nAutora do livro Gente Negra na Paraíba Oitocentista, recebeu reconhecimento nacional por suas pesquisas acadêmicas.",
+    legado:"Ampliar a visibilidade das experiências negras na história paraibana e fortalecer a educação antirracista.",src:"Paraíba Criativa e perfil acadêmico da UFPB.",photo:"fotos/solange.jpg",ex:false},
+   {id:"danilo",name:"Danilo Santos da Silva",tags:"Pesquisa • Movimentos sociais",head:"Conhecimento negro como instrumento de transformação.",area:"Historiador, pesquisador e agente cultural",cat:"Movimentos sociais",vin:"Ex-estudante",vinLabel:"Graduado e mestre em História pela UFPB",
+    desc:"Aproxima a produção acadêmica da atuação nos movimentos sociais e pesquisa o pensamento de intelectuais negros.",
+    story:"Historiador, pesquisador e agente cultural, Danilo Santos da Silva construiu uma trajetória que aproxima a produção acadêmica da atuação nos movimentos sociais.\n\nDurante sua passagem pela UFPB, participou da fundação do Núcleo de Estudantes Negros e Negras, que contribuiu para as discussões sobre ações afirmativas e acesso da população negra ao ensino superior.\n\nSuas pesquisas abordam o pensamento de intelectuais negros, a cultura afro-brasileira e a educação. É autor do livro Epistemologia Negro-africana, resultado de estudos sobre a trajetória de Abdias Nascimento.",
+    legado:"Fortalecer o protagonismo intelectual negro e contribuir para a democratização da universidade.",src:"Brasil de Fato, “A trajetória de um jovem pesquisador e militante da Paraíba”.",photo:"fotos/danilo.jpg",ex:false},
+   {id:"renalide",name:"Renálide Carvalho",tags:"Arte • Literatura • Educação",head:"Quando a arte se transforma em resistência.",area:"Escritora, atriz, educadora e pesquisadora",cat:"Cultura e arte",vin:"Ex-estudante",vinLabel:"Graduada em Letras pela UFPB",
+    desc:"Natural de Jacaraú, conecta literatura, teatro, educação e militância no movimento negro.",
+    story:"Natural de Jacaraú, na Paraíba, Renálide Carvalho é escritora, atriz, educadora, pesquisadora e ativista do movimento negro.\n\nGraduou-se em Letras pela UFPB em 2010 e desenvolveu uma trajetória profissional que conecta literatura, teatro, educação e militância social.\n\nSua atuação inclui projetos educacionais e culturais voltados à valorização das produções negras e indígenas, além da participação na criação de um núcleo de estudos afro-brasileiros e indígenas no IFPB.",
+    legado:"Utilizar a arte e a literatura como ferramentas de reconhecimento, representatividade e transformação social.",src:"Paraíba Criativa, perfil de Renálide Carvalho.",photo:"fotos/renalide.jpg",credit:"Inforpress",ex:false},
+   {id:"fe",name:"Fê Tavares",tags:"Juventude • Ativismo",head:"Uma nova geração que transforma a universidade.",area:"Liderança estudantil",cat:"Movimentos sociais",vin:"Estudante",vinLabel:"Estudante de Pedagogia do Campo da UFPB",
+    desc:"Lidera a Frente Negra Unificada da UFPB, coletivo pela educação antirracista e pela valorização da cultura negra.",
+    story:"Fê Tavares atua na liderança da Frente Negra Unificada da UFPB, coletivo dedicado à promoção da educação antirracista e à valorização da cultura negra no ambiente universitário.\n\nEm 2026, recebeu o Troféu Afroinclusão, reconhecimento concedido a personalidades que contribuem para a sociedade paraibana.\n\nSua atuação demonstra como o movimento estudantil pode transformar o ambiente acadêmico e fortalecer o diálogo entre universidade e comunidade.",
+    legado:"Incentivar o protagonismo da juventude negra e construir uma universidade mais inclusiva.",src:"Portal oficial da UFPB.",photo:"fotos/fe.jpg",ex:false},
+   {id:"nyedja",name:"Nyedja Nascimento",tags:"Pioneirismo • Ciência • Memória",head:"A mulher que abriu caminhos onde antes existiam barreiras.",area:"Pioneira e primeira professora de Agronomia",cat:"Ciência e pesquisa",vin:"Ex-estudante",vinLabel:"Pioneira do curso de Agronomia da UFPB",
+    desc:"Ingressou em 1945 na Escola de Agronomia do Nordeste e foi a primeira professora do curso de Agronomia da instituição.",
+    story:"Em 1945, quando o ensino superior paraibano era predominantemente ocupado por homens brancos de famílias privilegiadas, Nyedja Nascimento ingressou na Escola de Agronomia do Nordeste, posteriormente incorporada à UFPB.\n\nMulher negra de origem humilde, tornou-se pioneira no acesso feminino ao ensino superior paraibano e a primeira professora do curso de Agronomia da instituição.\n\nNyedja faleceu em 1º de fevereiro de 2019, aos 92 anos, deixando uma trajetória de pioneirismo na educação e na ciência.",
+    legado:"Romper barreiras raciais, sociais e de gênero no ensino superior.",src:"Repositório Institucional da UFPB, pesquisa disponível na página 104 (fotografia histórica).",photo:"fotos/nyedja.jpg",ex:false},
+   {id:"chico",name:"Chico César",tags:"Música • Comunicação • Cultura",head:"Do sertão paraibano para os palcos do mundo.",area:"Cantor, compositor, escritor e jornalista",cat:"Cultura e arte",vin:"Ex-estudante",vinLabel:"Graduado em Jornalismo pela UFPB",
+    desc:"Nascido em Catolé do Rocha, projetou a cultura paraibana com a música e também atuou na gestão pública da cultura.",
+    story:"Nascido em 26 de janeiro de 1964, em Catolé do Rocha, Francisco César Gonçalves, conhecido artisticamente como Chico César, é cantor, compositor, escritor e jornalista.\n\nDurante sua formação na UFPB, integrou o grupo Jaguaribe Carne, participando da cena cultural experimental de João Pessoa.\n\nAlcançou reconhecimento nacional e internacional com músicas como Mama África, À Primeira Vista e Deus Me Proteja. Sua produção artística aborda questões sociais, afetivas, culturais e identitárias.\n\nTambém atuou na gestão pública da cultura paraibana e recebeu importantes premiações ao longo da carreira.",
+    legado:"Projetar a cultura paraibana nacional e internacionalmente, utilizando a música como espaço de expressão e reflexão social.",src:"Paraíba Criativa e Jornal da Paraíba.",photo:"fotos/chico.jpg",ex:false},
+   {id:"miriam",name:"Miriam da Silva Pereira",tags:"Matemática • Ciência",head:"A representatividade negra também está nas ciências exatas.",area:"Matemática, professora e pesquisadora",cat:"Ciência e pesquisa",vin:"Docente",vinLabel:"Professora e pesquisadora da UFPB",
+    desc:"Atua no Departamento de Matemática da UFPB e pesquisa Teoria de Singularidades.",
+    story:"Miriam da Silva Pereira é matemática, professora universitária e pesquisadora. Graduada e mestra pela UNESP, possui doutorado em Matemática pela Universidade de São Paulo.\n\nNa UFPB, atua no Departamento de Matemática e desenvolve pesquisas na área de Teoria de Singularidades, participando também da formação de profissionais na pós-graduação.\n\nEm sua apresentação acadêmica no Colóquio Latino-Americano de Matemática de 2024, identifica-se como mulher preta e periférica.",
+    legado:"Fortalecer a presença de mulheres negras na produção científica e nas ciências exatas.",src:"Colóquio Latino-Americano de Matemática (CLAM 2024), UFPB.",photo:"fotos/miriam.jpg",ex:false},
+   {id:"durvalina",name:"Durvalina Rodrigues",tags:"Saúde • Direitos humanos",head:"O cuidado como ferramenta de justiça racial.",area:"Psicóloga, pesquisadora e ativista",cat:"Saúde",vin:"Ex-estudante",vinLabel:"Mestra em Antropologia pela UFPB",
+    desc:"Pesquisa saúde da população negra, políticas públicas e feminismo negro, e é integrante fundadora da Abayomi.",
+    story:"Psicóloga, pesquisadora e ativista, Durvalina Rodrigues desenvolve estudos relacionados à saúde da população negra, às políticas públicas e ao feminismo negro.\n\nÉ integrante fundadora da Abayomi — Coletiva de Mulheres Negras na Paraíba — e participa de articulações regionais e nacionais de mulheres negras.\n\nSua trajetória aproxima o conhecimento acadêmico das necessidades das comunidades e dos movimentos sociais.",
+    legado:"Contribuir para políticas públicas que considerem as desigualdades raciais e de gênero, especialmente no campo da saúde.",src:ABY,photo:"fotos/durvalina.jpg",ex:false},
+   {id:"thais",name:"Thais Vital",tags:"Comunicação • Feminismo negro",head:"Comunicar também é uma forma de resistência.",area:"Jornalista, comunicadora digital e ativista",cat:"Comunicação",vin:"Ex-estudante",vinLabel:"Mestra em Comunicação e Culturas Midiáticas pela UFPB",
+    desc:"Conecta comunicação, mobilização social e as narrativas de mulheres negras na Abayomi e na Rede de Mulheres Negras do Nordeste.",
+    story:"Thais Vital é jornalista, comunicadora digital e ativista. Sua atuação profissional conecta comunicação, mobilização social e fortalecimento das narrativas de mulheres negras.\n\nIntegra a comunicação da Abayomi e da Rede de Mulheres Negras do Nordeste, contribuindo para a circulação de informações e a visibilidade das pautas desses movimentos.",
+    legado:"Utilizar a comunicação como instrumento de mobilização, reconhecimento e fortalecimento das vozes negras.",src:ABY,photo:"fotos/thais.jpg",ex:false},
+   {id:"ana",name:"Ana Freitas",tags:"Educação • Literatura",head:"Educar para transformar.",area:"Professora de Língua Portuguesa e educadora antirracista",cat:"Educação",vin:"Ex-estudante",vinLabel:"Graduada em Letras pela UFPB",
+    desc:"Especialista em ensino de Literatura Brasileira, forma leitores críticos e valoriza a diversidade cultural na escola.",
+    story:"Ana Freitas é professora de Língua Portuguesa, especialista em ensino de Literatura Brasileira e educadora antirracista.\n\nSua atuação está voltada à formação de leitores críticos e à valorização da diversidade cultural no ambiente escolar. Também exerce atividades na Abayomi, contribuindo para iniciativas de enfrentamento ao racismo.",
+    legado:"Promover uma educação comprometida com a identidade, a representatividade e a justiça social.",src:ABY,photo:"fotos/ana.jpg",ex:false}
+  ];
+  return {
+    profiles:P,
+    featured:{who:"solange",no:"Nº 01",date:"09 dez 2026",head:"A historiadora que resgata memórias negras na Paraíba",sum:"Historiadora, pesquisadora e professora da UFPB, onde também se graduou em História, Solange Pereira da Rocha investiga a experiência da população negra, em especial das mulheres negras. É uma das fundadoras da Bamidelê e participou da criação do Núcleo de Estudos e Pesquisas Afro-brasileiros e Indígenas da UFPB."},
+    social:{insta:"",yt:"",inn:"",x:""}
+  };
+}
+var S=seedData();
+try{var raw=localStorage.getItem(LS);if(raw){var d=JSON.parse(raw);if(d&&d.profiles&&d.featured)S=d;if(!S.social)S.social=seedData().social}}catch(e){}
+var F={cat:"",vin:"",q:""};
+function persist(){try{localStorage.setItem(LS,JSON.stringify(S));return true}catch(e){toast("Não foi possível salvar neste navegador. Tente uma foto menor ou use o backup.");return false}}
+function $(s){return document.querySelector(s)}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function norm(t){return String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase()}
+function toast(m){var t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},3600)}
+
+function portrait(seed){
+  var h=0,s=String(seed);for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;
+  var g=[196,166,214,148][h%4],dk=30+h%22,rx=70+h%200,ry=50+(h>>3)%110,rr=64+h%44;
+  var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><defs><pattern id='d' width='9' height='9' patternUnits='userSpaceOnUse'><circle cx='4.5' cy='4.5' r='1.7' fill='#151515' opacity='.3'/></pattern></defs>"+
+  "<rect width='400' height='500' fill='rgb("+g+","+g+","+g+")'/><rect width='400' height='500' fill='url(#d)'/>"+
+  "<circle cx='"+rx+"' cy='"+(ry+70)+"' r='"+rr+"' fill='#C82026'/>"+
+  "<path d='M50 500C50 385 125 345 200 345S350 385 350 500Z' fill='rgb("+dk+","+dk+","+dk+")'/>"+
+  "<ellipse cx='200' cy='245' rx='72' ry='90' fill='rgb("+dk+","+dk+","+dk+")'/>"+
+  "<text x='200' y='488' text-anchor='middle' font-family='Arial' font-size='16' font-weight='700' letter-spacing='3' fill='#F5F1E8' opacity='.85'>ESPAÇO PARA FOTO</text></svg>";
+  return "data:image/svg+xml,"+encodeURIComponent(svg);
+}
+function pic(p){return p.photo||portrait(p.id)}
+function byId(id){return S.profiles.filter(function(p){return p.id===id})[0]}
+
+/* Letreiro */
+(function(){
+  var one=WORDS.map(function(w){return "<span>"+w+"<b> ★ </b></span>"}).join("");
+  var seq=one+one+one;
+  $("#track").innerHTML=seq+seq;
+  var tk=$("#ticker"),btn=$("#tickBtn");
+  function setP(p){tk.classList.toggle("paused",p);btn.setAttribute("aria-pressed",p);btn.textContent=p?"Reproduzir":"Pausar"}
+  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setP(rm);
+  btn.addEventListener("click",function(){setP(!tk.classList.contains("paused"))});
+})();
+
+/* Colagem do hero */
+[["#c1","solange"],["#c2","nyedja"],["#c3","fe"]].forEach(function(r){var p=byId(r[1]),el=$(r[0]);if(p){el.src=pic(p);el.alt="Retrato de "+p.name}else{el.src=portrait(r[1])}});
+
+/* Redes */
+var ICONS={
+  insta:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg>',
+  yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>',
+  inn:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v10M5 5v.5M10 19V9m0 4c0-2 1.5-4 4-4s3.500 1.600 3.500 4V19"/></svg>',
+  x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>'
+};
+var SOCNAMES={insta:"Instagram",yt:"YouTube",inn:"LinkedIn",x:"X"};
+function renderSocial(){
+  $("#social").innerHTML=["insta","yt","inn","x"].map(function(k){
+    var u=S.social[k];
+    return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="'+SOCNAMES[k]+'">'+ICONS[k]+'</a>'
+            :'<a href="#" aria-label="'+SOCNAMES[k]+' (configurar no painel)" title="Configure no painel do administrador" data-empty>'+ICONS[k]+'</a>';
+  }).join("");
+}
+$("#social").addEventListener("click",function(e){var a=e.target.closest("a[data-empty]");if(a){e.preventDefault();toast("Cadastre o link desta rede no painel do administrador.")}});
+
+/* Destaque */
+function renderFeatured(){
+  var f=S.featured,p=byId(f.who)||S.profiles[0];
+  if(!p){$("#edText").innerHTML="";$("#edCover").innerHTML="";return}
+  $("#edCover").innerHTML='<img src="'+esc(pic(p))+'" alt="Retrato de '+esc(p.name)+'" width="400" height="500"><div class="no">'+esc(f.no)+'</div>';
+  $("#edText").innerHTML='<p class="kicker" id="edTitle">Destaque da edição</p>'+
+   '<div class="meta-line"><span>'+esc(f.no)+'</span><span>'+esc(f.date)+'</span><span class="cat">'+esc(p.cat)+'</span></div>'+
+   '<h3 class="name">'+esc(p.name)+'</h3><h2 class="head">'+esc(f.head)+'</h2><p class="sum">'+esc(f.sum)+'</p>'+
+   '<button class="btn" type="button" data-open="'+esc(p.id)+'">Leia a história completa</button>';
+}
+
+/* Filtros e grade */
+function matches(p){
+  if(F.cat&&p.cat!==F.cat)return false;
+  if(F.vin&&p.vin!==F.vin)return false;
+  if(F.q){var hay=norm([p.name,p.area,p.desc,p.cat,p.vin].join(" "));return F.q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1})}
+  return true;
+}
+function chip(label,pressed,count,attr){return '<button type="button" class="chip" aria-pressed="'+pressed+'" '+attr+'>'+esc(label)+(count!=null?'<small>'+count+'</small>':'')+'</button>'}
+function renderFilters(){
+  var base=S.profiles;
+  $("#fCat").innerHTML=chip("Todas",!F.cat,base.length,'data-cat=""')+CATS.map(function(c){return chip(c,F.cat===c,base.filter(function(p){return p.cat===c}).length,'data-cat="'+esc(c)+'"')}).join("");
+  $("#fVin").innerHTML=chip("Todos",!F.vin,base.length,'data-vin=""')+VINS.map(function(v){return chip(v,F.vin===v,base.filter(function(p){return p.vin===v}).length,'data-vin="'+esc(v)+'"')}).join("");
+}
+function renderGrid(){
+  var list=S.profiles.filter(matches);
+  $("#count").textContent=list.length===1?"1 trajetória encontrada":list.length+" trajetórias encontradas";
+  $("#clear").hidden=!(F.cat||F.vin||F.q);
+  $("#notice").hidden=!S.profiles.some(function(p){return p.ex});
+  if(!list.length){
+    $("#grid").innerHTML='<div class="empty"><p style="margin:0">Ainda não há trajetórias nesta combinação. Conhece alguém que deveria estar aqui?</p><button class="btn small" type="button" id="emptyClear">Ver todas as trajetórias</button></div>';
+    return;
+  }
+  $("#grid").innerHTML=list.map(function(p){
+    return '<article class="card"><div class="ph"><span class="badge">'+esc(p.cat)+'</span>'+(p.ex?'<span class="ex">Exemplo</span>':'')+
+    '<img src="'+esc(pic(p))+'" alt="Retrato de '+esc(p.name)+'" loading="lazy" width="400" height="500"></div>'+
+    '<div class="cb"><h3>'+esc(p.name)+'</h3><span class="area">'+esc(p.area)+'</span><span class="vinc">Vínculo: '+esc(p.vinLabel||p.vin)+'</span>'+
+    '<p>'+esc(p.desc)+'</p><button class="btn small" type="button" data-open="'+esc(p.id)+'">Conheça sua história</button></div></article>';
+  }).join("");
+}
+function renderAll(){renderFilters();renderGrid();renderFeatured()}
+
+$("#fCat").addEventListener("click",function(e){var b=e.target.closest("[data-cat]");if(!b)return;F.cat=b.getAttribute("data-cat");renderFilters();renderGrid()});
+$("#fVin").addEventListener("click",function(e){var b=e.target.closest("[data-vin]");if(!b)return;F.vin=b.getAttribute("data-vin");renderFilters();renderGrid()});
+function clearAll(){F={cat:"",vin:"",q:""};$("#q").value="";renderFilters();renderGrid()}
+$("#clear").addEventListener("click",clearAll);
+$("#grid").addEventListener("click",function(e){if(e.target.id==="emptyClear")clearAll()});
+$("#q").addEventListener("input",function(e){F.q=norm(e.target.value).trim();renderGrid()});
+$("#searchForm").addEventListener("submit",function(e){e.preventDefault();closeMenu();$("#quem-faz-historia").scrollIntoView()});
+
+/* Menu móvel */
+var burger=$("#burger");
+function closeMenu(){$("#menu").classList.remove("open");burger.setAttribute("aria-expanded","false");burger.setAttribute("aria-label","Abrir menu")}
+burger.addEventListener("click",function(){var o=$("#menu").classList.toggle("open");burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Fechar menu":"Abrir menu")});
+$("#menu").addEventListener("click",function(e){if(e.target.closest("nav a"))closeMenu()});
+
+/* Janelas */
+function openDlg(d){if(d.showModal)d.showModal();else d.setAttribute("open","")}
+document.querySelectorAll("dialog").forEach(function(d){
+  d.addEventListener("click",function(e){if(e.target===d||e.target.hasAttribute("data-close"))d.close()});
+});
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-open]");if(!b)return;
+  var p=byId(b.getAttribute("data-open"));if(!p)return;
+  var paras=String(p.story||p.desc).split(/\n\s*\n/).map(function(t){return "<p>"+esc(t.trim())+"</p>"}).join("");
+  $("#storyBody").innerHTML='<div class="ph"><span class="badge">'+esc(p.cat)+'</span><img src="'+esc(pic(p))+'" alt="Retrato de '+esc(p.name)+'" width="400" height="500"></div>'+
+   '<div class="tx">'+(p.tags?'<p class="kicker">'+esc(p.tags)+'</p>':'')+
+   '<h2 id="stName">'+esc(p.name)+'</h2>'+(p.head?'<p class="shead">'+esc(p.head)+'</p>':'')+
+   '<p class="vl">'+esc(p.vinLabel||p.vin)+'</p>'+paras+
+   (p.legado?'<p class="legado"><b>Seu legado</b>'+esc(p.legado)+'</p>':'')+
+   (p.credit?'<p class="fonte">Foto: '+esc(p.credit)+'</p>':'')+
+   (p.src?'<p class="fonte">Fontes e referências: '+esc(p.src)+'</p>':'')+'</div>';
+  openDlg($("#storyDlg"));
+});
+$("#openNews").addEventListener("click",function(){closeMenu();openDlg($("#newsDlg"))});
+
+/* Newsletter (sem servidor: guarda a inscrição neste navegador) */
+function subscribe(inputId,msgId){
+  var v=$(inputId).value.trim();if(!v)return;
+  var list=[];try{list=JSON.parse(localStorage.getItem(SUBS)||"[]")}catch(e){}
+  if(list.indexOf(v)<0)list.push(v);
+  try{localStorage.setItem(SUBS,JSON.stringify(list))}catch(e){}
+  $(msgId).textContent="Inscrição recebida. Obrigado por acompanhar o Pretifica.";
+  $(inputId).value="";
+}
+$("#newsForm").addEventListener("submit",function(e){e.preventDefault();subscribe("#nEmail","#nMsg")});
+$("#newsForm2").addEventListener("submit",function(e){e.preventDefault();subscribe("#nEmail2","#nMsg2")});
+
+/* Tema */
+$("#themeBtn").addEventListener("click",function(){
+  var r=document.documentElement,cur=r.getAttribute("data-theme");
+  var dark=cur?cur==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;
+  r.setAttribute("data-theme",dark?"light":"dark");
+});
+
+/* Painel do administrador */
+function fillSelect(sel,arr){$(sel).innerHTML=arr.map(function(a){return '<option>'+esc(a)+'</option>'}).join("")}
+fillSelect("#npCat",CATS);fillSelect("#npVin",VINS);
+function adminSync(){
+  $("#ftWho").innerHTML=S.profiles.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>'}).join("");
+  var f=S.featured;$("#ftWho").value=f.who;$("#ftNo").value=f.no;$("#ftDate").value=f.date;$("#ftHead").value=f.head;$("#ftSum").value=f.sum;
+  $("#sInsta").value=S.social.insta||"";$("#sYt").value=S.social.yt||"";$("#sIn").value=S.social.inn||"";$("#sX").value=S.social.x||"";
+  $("#admList").innerHTML=S.profiles.map(function(p){return '<li><span>'+esc(p.name)+' <small>('+esc(p.cat)+')</small></span><button class="btn small ghost" type="button" data-del="'+esc(p.id)+'">Remover</button></li>'}).join("")||'<li>Nenhum perfil publicado.</li>';
+  $("#bk").value=JSON.stringify(S);
+  var n=0;try{n=JSON.parse(localStorage.getItem(SUBS)||"[]").length}catch(e){}
+  $("#subsInfo").textContent="Inscrições na newsletter registradas neste navegador: "+n+".";
+}
+$("#openAdmin").addEventListener("click",function(){adminSync();openDlg($("#admDlg"))});
+$("#fFeat").addEventListener("submit",function(e){
+  e.preventDefault();
+  S.featured={who:$("#ftWho").value,no:$("#ftNo").value.trim(),date:$("#ftDate").value.trim(),head:$("#ftHead").value.trim(),sum:$("#ftSum").value.trim()};
+  if(persist()){renderFeatured();toast("Destaque atualizado.")}
+});
+$("#fSoc").addEventListener("submit",function(e){
+  e.preventDefault();
+  S.social={insta:$("#sInsta").value.trim(),yt:$("#sYt").value.trim(),inn:$("#sIn").value.trim(),x:$("#sX").value.trim()};
+  if(persist()){renderSocial();toast("Redes sociais atualizadas.")}
+});
+function readPhoto(file,cb){
+  if(!file){cb("");return}
+  var fr=new FileReader();
+  fr.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var w=640,sc=Math.min(1,w/im.width),c=document.createElement("canvas");
+      c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      cb(c.toDataURL("image/jpeg",.82));
+    };
+    im.onerror=function(){cb("")};
+    im.src=fr.result;
+  };
+  fr.onerror=function(){cb("")};
+  fr.readAsDataURL(file);
+}
+$("#fNew").addEventListener("submit",function(e){
+  e.preventDefault();
+  readPhoto($("#npPhoto").files[0],function(photo){
+    var p={id:"p"+Date.now(),name:$("#npName").value.trim(),area:$("#npArea").value.trim(),cat:$("#npCat").value,vin:$("#npVin").value,desc:$("#npDesc").value.trim(),story:$("#npStory").value.trim()||$("#npDesc").value.trim(),photo:photo,legado:$("#npLegado").value.trim(),credit:$("#npCredito").value.trim(),src:$("#npFonte").value.trim(),ex:false};
+    S.profiles.unshift(p);
+    if(!persist()){S.profiles.shift();return}
+    $("#fNew").reset();renderAll();adminSync();toast("Personalidade adicionada ao acervo.");
+  });
+});
+$("#admList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-del]");if(!b)return;
+  if(b.getAttribute("data-armed")!=="1"){b.setAttribute("data-armed","1");b.textContent="Confirmar remoção";return}
+  var id=b.getAttribute("data-del");
+  S.profiles=S.profiles.filter(function(p){return p.id!==id});
+  if(S.featured.who===id&&S.profiles[0])S.featured.who=S.profiles[0].id;
+  persist();renderAll();adminSync();toast("Perfil removido.");
+});
+$("#bkCopy").addEventListener("click",function(){
+  var t=$("#bk");
+  function fb(){t.focus();t.select();toast("Selecionei o texto. Use Ctrl+C para copiar.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(function(){toast("Backup copiado.")},fb)}else fb();
+});
+$("#bkLoad").addEventListener("click",function(){
+  try{
+    var d=JSON.parse($("#bk").value);
+    if(!d||!Array.isArray(d.profiles)||!d.featured)throw 0;
+    d.social=d.social||seedData().social;S=d;
+    if(persist()){F={cat:"",vin:"",q:""};renderSocial();renderAll();adminSync();toast("Backup importado.")}
+  }catch(err){toast("O texto não é um backup válido do acervo.")}
+});
+$("#bkReset").addEventListener("click",function(){
+  var b=$("#bkReset");
+  if(b.getAttribute("data-armed")!=="1"){b.setAttribute("data-armed","1");b.textContent="Confirmar restauração";return}
+  b.removeAttribute("data-armed");b.textContent="Restaurar exemplos";
+  S=seedData();persist();renderSocial();renderAll();adminSync();toast("Exemplos restaurados.");
+});
+
+renderSocial();renderAll();
+})();
+</script>
+
+</body></html>
